@@ -1,0 +1,250 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: rgb(247, 249, 251);
+}
+
+/* PAGE CONTAINER */
+.page-container {
+  width: 100%;
+  max-width: none;
+  padding: 28px 40px;
+}
+
+/* HEADING */
+.page-heading {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 24px;
+}
+
+/* GRID ROW */
+.row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 👈 fixed slots */
+  gap: 18px;
+  margin-bottom: 22px;
+  padding-bottom: 2%;
+}
+
+.row1 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  padding-bottom: 2%;
+}
+
+
+/* FIELD BASE */
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* FIELD SIZES */
+.field.sm {
+  max-width: 180px;
+}
+
+.field.md {
+  max-width: 260px;
+}
+
+.field.lg {
+  max-width: 360px;
+}
+
+/* LABEL */
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+/* REQUIRED ASTERISK */
+.required {
+  color: #dc2626;
+  margin-left: 4px;
+}
+
+/* INPUTS & SELECTS – LIGHT BORDER */
+.field input,
+.field select {
+  height: 40px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 6px;
+
+  /* 👇 LIGHT BORDER */
+  border: 1px solid #dfe0e3;   /* light grey */
+
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+/* FOCUS STATE */
+.field input:focus,
+.field select:focus {
+  border-color: #6a5ae0;
+  box-shadow: 0 0 0 2px rgba(106, 90, 224, 0.15);
+}
+
+/* DISABLED */
+.field input:disabled {
+  background-color: #f1f5f9;
+}
+
+/* PLACEHOLDER */
+.field input::placeholder {
+  color: #9ca3af;
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center;
+  margin-top: 30px;
+}
+
+
+/* BUTTON GROUP */
+.action-buttons {
+  display: flex;
+  gap: 14px;
+}
+
+
+/* Placeholder to preserve grid spacing */
+.spacer {
+  visibility: hidden;
+}
+
+
+
+/* ===== BUTTONS ===== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #ffffff; /* 👈 white text for BOTH buttons */
+}
+
+/* RESET – DARK GREY */
+.btn-secondary {
+  background-color: #4b5563; /* dark grey */
+}
+
+.btn-secondary:hover {
+  background-color: #374151;
+}
+
+/* SAVE – INDIGO */
+.btn-primary {
+  background-color: #4f46e5; /* indigo */
+}
+
+.btn-primary:hover {
+  background-color: #4338ca;
+}
+
+/* Icon styling */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+
+/* ===== TOGGLE SWITCH (ISOLATED) ===== */
+
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background-color: #d1d5db;
+  border-radius: 999px;
+  transition: 0.3s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  top: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.toggle input:checked + .toggle-slider {
+  background-color: #6a5ae0;
+}
+
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+
+/* ===== FORM BOX / CARD ===== */
+.form-box {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;   /* light border */
+  border-radius: 12px;
+  padding: 24px 26px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Slight spacing between box and actions */
+.form-box + .actions {
+  margin-top: 24px;
+}
