@@ -18,33 +18,37 @@ import {
   PURPOSES,
 } from '../constants/additional.constants';
 
-
 import { useCustomerAdditionalForm } from '../hooks/useCustomerAdditionalForm';
 
 export const CustomerAdditionalForm = () => {
   const { form, handleChange } = useCustomerAdditionalForm();
 
-
   const isFormValid = () => {
-  if (!form.occupation) return false;
-  if (!form.sourceOfIncome) return false;
-  if (!form.annualIncome) return false;
-  if (!form.riskCategory) return false;
-  if (!form.nationality) return false;
-  if (!form.ownAsset) return false;
-  if (form.ownAsset === 'Yes' && !form.assetDetails) return false;
-  if (!form.hasHomeLoan) return false;
-  if (form.hasHomeLoan === 'Yes') {
-    if (!form.homeLoanAmount) return false;
-    if (!form.homeLoanCompany) return false;
-  }
-  return true;
-};
+    if (!form.occupation) return false;
+
+    if (form.occupation === 'Salaried' && !form.employerDetails) {
+      return false;
+    }
+
+    if (!form.sourceOfIncome) return false;
+    if (!form.annualIncome) return false;
+    if (!form.riskCategory) return false;
+    if (!form.nationality) return false;
+    if (!form.ownAsset) return false;
+
+    if (form.ownAsset === 'Yes' && !form.assetDetails) return false;
+
+    if (!form.hasHomeLoan) return false;
+    if (form.hasHomeLoan === 'Yes') {
+      if (!form.homeLoanAmount) return false;
+      if (!form.homeLoanCompany) return false;
+    }
+
+    return true;
+  };
 
   return (
     <>
-      {/* <h2 className="page-heading">Customer Additional Information</h2> */}
-
       <div className="form-box">
         {/* ROW 1 */}
         <div className="row">
@@ -102,13 +106,12 @@ export const CustomerAdditionalForm = () => {
             size="md"
           />
 
-
-
           <TextInput
             label="Employer Details"
             value={form.employerDetails}
             placeholder="Employer / Company name"
             onChange={v => handleChange('employerDetails', v)}
+            required={form.occupation === 'Salaried'}
             size="lg"
           />
 
@@ -145,7 +148,6 @@ export const CustomerAdditionalForm = () => {
             required
             size="sm"
           />
-
         </div>
 
         {/* ROW 3 */}
@@ -158,15 +160,13 @@ export const CustomerAdditionalForm = () => {
             size="md"
           />
 
-
-            <SelectInput
-              label="Purpose"
-              value={form.purpose}
-              options={PURPOSES.map(v => ({ label: v, value: v }))}
-              onChange={v => handleChange('purpose', v)}
-              size="lg"
-            />
-
+          <SelectInput
+            label="Purpose"
+            value={form.purpose}
+            options={PURPOSES.map(v => ({ label: v, value: v }))}
+            onChange={v => handleChange('purpose', v)}
+            size="lg"
+          />
 
           <SelectInput
             label="Preferred Language"
@@ -255,14 +255,14 @@ export const CustomerAdditionalForm = () => {
           <Button
             text="Reset"
             variant="secondary"
-            icon="↺"
+            icon="bi bi-arrow-counterclockwise"
             onClick={() => window.location.reload()}
           />
 
           <Button
             text="Save Information"
             variant="primary"
-            icon="💾"
+            icon="bi bi-save"
             onClick={() => {
               if (!isFormValid()) {
                 alert('Please fill all mandatory fields');
@@ -270,11 +270,9 @@ export const CustomerAdditionalForm = () => {
               }
 
               alert('Customer information saved successfully');
-
               window.location.href = '/customer-basic-information';
             }}
           />
-
         </div>
       </div>
     </>

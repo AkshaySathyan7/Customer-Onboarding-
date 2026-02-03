@@ -34,7 +34,7 @@ body {
 /* GRID ROW */
 .row {
   display: grid;
-  grid-template-columns: repeat(6, 1fr); /* 👈 fixed slots */
+  grid-template-columns: repeat(6, 1fr); 
   gap: 18px;
   margin-bottom: 22px;
   padding-bottom: 2%;
@@ -88,8 +88,7 @@ body {
   font-size: 14px;
   border-radius: 6px;
 
-  /* 👇 LIGHT BORDER */
-  border: 1px solid #dfe0e3;   /* light grey */
+  border: 1px solid #dfe0e3;   
 
   background-color: #ffffff;
   outline: none;
@@ -97,24 +96,20 @@ body {
 }
 
 
-/* FOCUS STATE */
 .field input:focus,
 .field select:focus {
   border-color: #6a5ae0;
   box-shadow: 0 0 0 2px rgba(106, 90, 224, 0.15);
 }
 
-/* DISABLED */
 .field input:disabled {
   background-color: #f1f5f9;
 }
 
-/* PLACEHOLDER */
 .field input::placeholder {
   color: #9ca3af;
 }
 
-/* ACTIONS */
 .actions {
   display: flex;
   justify-content: flex-end; 
@@ -123,7 +118,6 @@ body {
 }
 
 
-/* BUTTON GROUP */
 .action-buttons {
   display: flex;
   gap: 14px;
@@ -137,7 +131,6 @@ body {
 
 
 
-/* ===== BUTTONS ===== */
 
 .btn {
   display: inline-flex;
@@ -151,28 +144,25 @@ body {
   border: none;
   cursor: pointer;
   white-space: nowrap;
-  color: #ffffff; /* 👈 white text for BOTH buttons */
+  color: #ffffff; 
 }
 
-/* RESET – DARK GREY */
 .btn-secondary {
-  background-color: #4b5563; /* dark grey */
+  background-color: #4b5563; 
 }
 
 .btn-secondary:hover {
   background-color: #374151;
 }
 
-/* SAVE – INDIGO */
 .btn-primary {
-  background-color: #4f46e5; /* indigo */
+  background-color: #4f46e5; 
 }
 
 .btn-primary:hover {
   background-color: #4338ca;
 }
 
-/* Icon styling */
 .btn-icon {
   display: flex;
   align-items: center;
@@ -180,7 +170,6 @@ body {
 }
 
 
-/* ===== TOGGLE SWITCH (ISOLATED) ===== */
 
 .toggle-container {
   display: flex;
@@ -235,10 +224,9 @@ body {
 }
 
 
-/* ===== FORM BOX / CARD ===== */
 .form-box {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;   /* light border */
+  border: 1px solid #e5e7eb;   
   border-radius: 12px;
   padding: 24px 26px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -247,4 +235,50 @@ body {
 /* Slight spacing between box and actions */
 .form-box + .actions {
   margin-top: 24px;
+}
+
+
+
+
+@media (max-width: 1200px) {
+  .row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .field.sm,
+  .field.md,
+  .field.lg {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 20px 18px;
+  }
+
+  .row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }

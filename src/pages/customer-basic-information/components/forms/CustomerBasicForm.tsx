@@ -10,19 +10,29 @@ import { SALUTATIONS, GENDERS } from '../constants/basic.constants';
 export const CustomerBasicForm = () => {
   const { form, handleChange } = useCustomerBasicForm();
   const navigate = useNavigate();
-  const isFormValid = () => {
-  if (!form.salutation) return false;
-  if (!form.firstName.trim()) return false;
-  if (!form.lastName.trim()) return false;
-  if (!form.aadharName.trim()) return false;
-  if (!form.gender) return false;
-  if (!form.dob) return false;
-  if (!form.maritalStatus) return false;
-  if (form.maritalStatus === 'Married' && !form.spouseName.trim()) return false;
-  if (!form.fatherName.trim()) return false;
-  if (!form.mobile || form.mobile.length !== 10) return false;
 
-  return true;
+  
+  const isFormValid = () => {
+    if (!form.salutation) return false;
+    if (!form.firstName.trim()) return false;
+    if (!form.lastName.trim()) return false;
+    if (!form.aadharName.trim()) return false;
+    if (!form.gender) return false;
+    if (!form.dob) return false;
+    if (!form.maritalStatus) return false;
+    if (form.maritalStatus === 'Married' && !form.spouseName.trim()) return false;
+    if (!form.fatherName.trim()) return false;
+    if (!form.mobile || form.mobile.length !== 10) return false;
+    return true;
+};
+const isFutureDate = (date: string) => {
+  const selected = new Date(date);
+  const today = new Date();
+
+  selected.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+
+  return selected > today;
 };
 
 
@@ -79,7 +89,6 @@ export const CustomerBasicForm = () => {
         />
       </div>
 
-      {/* ROW 2 */}
      {/* ROW 2 */}
 <div className="row">
   <SelectInput
@@ -88,32 +97,36 @@ export const CustomerBasicForm = () => {
     options={GENDERS.map(v => ({ label: v, value: v }))}
     onChange={v => handleChange('gender', v)}
     required
-    size="sm"
-  />
+    size="sm"/>
 
   <TextInput
-    label="Date of Birth"
-    type="date"
-    value={form.dob}
-    onChange={v => handleChange('dob', v)}
-    required
-    size="md"
-  />
+  label="Date of Birth"
+  type="date"
+  value={form.dob}
+  onChange={v => {
+    if (isFutureDate(v)) {
+      alert('Date of birth cannot be in the future');
+      return; 
+    }
+
+    handleChange('dob', v); 
+  }}
+  required
+  size="md"/>
+
 
   <TextInput
     label="Age"
     value={form.age}
     disabled
-    size="sm"
-  />
+    size="sm"/>
 
   <TextInput
     label="Guardian"
     value={form.guardian}
     placeholder="Guardian name"
     onChange={v => handleChange('guardian', v)}
-    size="lg"
-  />
+    size="lg"/>
 
   <SelectInput
     label="Marital Status"
@@ -121,10 +134,9 @@ export const CustomerBasicForm = () => {
     options={['Single', 'Married'].map(v => ({ label: v, value: v }))}
     onChange={v => handleChange('maritalStatus', v)}
     required
-    size="md"
-  />
+    size="md"/>
 
-  {/* 👇 RESERVED SLOT */}
+  {/*  RESERVED SLOT */}
   {form.maritalStatus === 'Married' ? (
     <TextInput
       label="Spouse Name"
@@ -132,8 +144,7 @@ export const CustomerBasicForm = () => {
       placeholder="Spouse name"
       onChange={v => handleChange('spouseName', v)}
       required
-      size="lg"
-    />
+      size="lg"/>
   ) : (
     <div className="field lg spacer" />
   )}
@@ -201,16 +212,17 @@ export const CustomerBasicForm = () => {
       <div className="actions">
 
         <div className="action-buttons">
-          <Button text="Reset" variant="secondary" icon="↺" onClick={() => window.location.reload()} />
-          <Button text="Save Basic Information" variant="primary" icon="💾" 
+          <Button text="Reset" variant="secondary"   icon="bi bi-arrow-counterclockwise"
+            onClick={() => window.location.reload()} />
+          <Button text="Save Basic Information" variant="primary"   icon="bi bi-save"
+
          onClick={() => {
-  if (!isFormValid()) {
-    alert('Please fill all required fields');
-    return;
-  }
-  navigate('/customer-additional-information');
-}}
- />
+            if (!isFormValid()) {
+              alert('Please fill all required fields');
+              return;
+            }
+            navigate('/customer-additional-information');
+          }}/>
         </div>
       </div>
     </>

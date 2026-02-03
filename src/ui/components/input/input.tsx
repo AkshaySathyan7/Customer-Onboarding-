@@ -7,6 +7,8 @@ type Props = {
   disabled?: boolean;
   required?: boolean;
   size?: 'sm' | 'md' | 'lg';
+    max?: string;             
+
 };
 
 export const TextInput = ({
