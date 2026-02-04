@@ -65,6 +65,8 @@ export const CustomerAdditionalForm = () => {
               label="Designation"
               value={form.designation}
               options={DESIGNATIONS}
+              required
+              error={errors.designation}
               onChange={(v) => handleChange('designation', v)}
             />
           </div>
@@ -84,6 +86,7 @@ export const CustomerAdditionalForm = () => {
             <TextInput
               label="Annual Income"
               value={form.annualIncome}
+                placeholder="Enter annual income"
               onChange={(v) =>
                 handleChange('annualIncome', v.replace(/\D/g, ''))
               }
@@ -96,6 +99,7 @@ export const CustomerAdditionalForm = () => {
             <TextInput
               label="Monthly Salary"
               value={form.monthlySalary}
+                placeholder="Enter monthly salary"
               onChange={(v) =>
                 handleChange('monthlySalary', v.replace(/\D/g, ''))
               }
@@ -108,6 +112,7 @@ export const CustomerAdditionalForm = () => {
             <SelectInput
               label="Referral Source"
               value={form.referralSource}
+              
               options={REFERRAL_SOURCES}
               onChange={(v) => handleChange('referralSource', v)}
             />
@@ -117,6 +122,7 @@ export const CustomerAdditionalForm = () => {
             <TextInput
               label="Employer Details"
               value={form.employerDetails}
+                placeholder="Enter employee details"
               onChange={(v) => handleChange('employerDetails', v)}
               required={form.occupation === 'Salaried'}
               error={errors.employerDetails}
@@ -171,6 +177,8 @@ export const CustomerAdditionalForm = () => {
               value={form.residentialStatus}
               options={RESIDENTIAL_STATUS}
               onChange={(v) => handleChange('residentialStatus', v)}
+              required
+              error={errors.residentialStatus}
             />
           </div>
 
@@ -180,6 +188,8 @@ export const CustomerAdditionalForm = () => {
               value={form.purpose}
               options={PURPOSES}
               onChange={(v) => handleChange('purpose', v)}
+              required
+              error={errors.purpose}
             />
           </div>
 
@@ -189,6 +199,8 @@ export const CustomerAdditionalForm = () => {
               value={form.preferredLanguage}
               options={LANGUAGES}
               onChange={(v) => handleChange('preferredLanguage', v)}
+              required
+              error={errors.preferredLanguage}
             />
           </div>
 
@@ -198,6 +210,7 @@ export const CustomerAdditionalForm = () => {
               value={form.educationalLevel}
               options={EDUCATION}
               onChange={(v) => handleChange('educationalLevel', v)}
+              
             />
           </div>
 
@@ -217,6 +230,7 @@ export const CustomerAdditionalForm = () => {
               <TextInput
                 label="Asset Details"
                 value={form.assetDetails}
+                  placeholder="Enter asset details"
                 onChange={(v) => handleChange('assetDetails', v)}
                 required
                 error={errors.assetDetails}
@@ -243,6 +257,7 @@ export const CustomerAdditionalForm = () => {
                 <TextInput
                   label="Home Loan Amount"
                   value={form.homeLoanAmount}
+                    placeholder="Enter loan amount"
                   onChange={(v) =>
                     handleChange('homeLoanAmount', v.replace(/\D/g, ''))
                   }
@@ -254,6 +269,7 @@ export const CustomerAdditionalForm = () => {
               <div className="md:col-span-2">
                 <TextInput
                   label="Home Loan Company"
+                  placeholder="Enter loan company"
                   value={form.homeLoanCompany}
                   onChange={(v) => handleChange('homeLoanCompany', v)}
                   required
@@ -274,16 +290,22 @@ export const CustomerAdditionalForm = () => {
           </Button>
 
           <Button
-            variant="primary"
-            onClick={() => {
-              if (!validate()) return;
-              alert('Customer information saved successfully');
-              window.location.href = '/customer-basic-information';
-            }}
-            icon={<ArrowDownTrayIcon className="w-4 h-4" />}
-          >
-            Save Information
-          </Button>
+  variant="primary"
+  onClick={() => {
+    if (!validate()) return;
+
+    showSuccessToast('Customer information saved successfully');
+
+    // navigate after a short delay so toast is visible
+    setTimeout(() => {
+    navigate('/customer-basic-information');
+    }, 300);
+  }}
+  icon={<ArrowDownTrayIcon className="w-4 h-4" />}
+>
+  Save Information
+</Button>
+
         </div>
 
       </div>

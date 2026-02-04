@@ -76,9 +76,7 @@ export const CustomerBasicForm = () => {
           </div>
         </div>
 
-        {/* ROW 2 */}
         <div className="grid grid-cols-12 gap-5 py-3 ">
-          {/* Gender */}
           <div className="col-span-12 md:col-span-1">
             <SelectInput
               label="Gender"
@@ -105,7 +103,6 @@ export const CustomerBasicForm = () => {
           <TextInput label="Age" value={form.age} disabled />
         </div>
 
-        {/* Guardian */}
         <div className="col-span-12 md:col-span-2">
           <TextInput
             label="Guardian"
@@ -115,7 +112,6 @@ export const CustomerBasicForm = () => {
           />
         </div>
 
-  {/* Marital Status */}
   <div className="col-span-12 md:col-span-2">
     <SelectInput
       label="Marital Status"
@@ -127,7 +123,6 @@ export const CustomerBasicForm = () => {
     />
   </div>
 
-  {/* Spouse Name (ONLY when Married) */}
   {form.maritalStatus === 'Married' && (
     <div className="col-span-12 md:col-span-2">
       <TextInput
@@ -141,7 +136,6 @@ export const CustomerBasicForm = () => {
     </div>
   )}
 
-  {/* Father's Name (always after marital section) */}
   <div
     className={`col-span-12 ${
       form.maritalStatus === 'Married'
@@ -161,7 +155,6 @@ export const CustomerBasicForm = () => {
 </div>
 
 
-        {/* ROW 3 */}
         <div className="grid grid-cols-12 gap-5">
           <div className="col-span-12 md:col-span-2">
             <TextInput
@@ -228,8 +221,6 @@ export const CustomerBasicForm = () => {
         >
           Save Basic Information
         </Button>
-
-
 
       </div>
       </div>

@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { type CustomerBasicFormData } from '../../../../types/customerBasic.types';
-
-type FormErrors = Partial<Record<keyof CustomerBasicFormData, string>>;
+import {
+  validateCustomerBasicForm,
+  type CustomerBasicFormErrors,
+} from '../../../../validation/customerBasic.validation';
 
 export const useCustomerBasicForm = () => {
   const navigate = useNavigate();
@@ -27,35 +29,7 @@ export const useCustomerBasicForm = () => {
     isBusiness: false,
   });
 
-  const [errors, setErrors] = useState<FormErrors>({});
-
-  const validate = (): boolean => {
-    const newErrors: FormErrors = {};
-
-    if (!form.salutation) newErrors.salutation = 'Fill up this field';
-    if (!form.firstName.trim()) newErrors.firstName = 'Fill up this field';
-    if (!form.lastName.trim()) newErrors.lastName = 'Fill up this field';
-    if (!form.aadharName.trim()) newErrors.aadharName = 'Fill up this field';
-    if (!form.gender) newErrors.gender = 'Fill up this field';
-    if (!form.dob) newErrors.dob = 'Fill up this field';
-    if (!form.maritalStatus) newErrors.maritalStatus = 'Fill up this field';
-
-    if (
-      form.maritalStatus === 'Married' &&
-      !form.spouseName.trim()
-    ) {
-      newErrors.spouseName = 'Fill up this field';
-    }
-
-    if (!form.fatherName.trim()) newErrors.fatherName = 'Fill up this field';
-
-    if (!form.mobile || form.mobile.length !== 10) {
-      newErrors.mobile = 'Enter valid mobile number';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  const [errors, setErrors] = useState<CustomerBasicFormErrors>({});
 
   const handleChange = (
     key: keyof CustomerBasicFormData,
@@ -90,13 +64,19 @@ export const useCustomerBasicForm = () => {
   };
 
   const handleSubmit = () => {
-  if (!validate()) return;
+    const validationErrors = validateCustomerBasicForm(form);
 
-  navigate('/customer-additional-information', {
-    state: { savedFromBasic: true },
-  });
-};
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
 
+    console.log(form);
+
+    navigate('/customer-additional-information', {
+      state: { savedFromBasic: true },
+    });
+  };
 
   return { form, errors, handleChange, handleSubmit };
 };

@@ -8,11 +8,11 @@ export default function App() {
   return (
     <BrowserRouter>
     <Toaster
-        position="top-center"
+        position="top-right"
         toastOptions={{
           duration: 3000,
           style: {
-            fontSize: '13px',
+            fontSize: '17px',
           },
         }}
       />
