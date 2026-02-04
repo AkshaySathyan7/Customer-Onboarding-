@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { type CustomerAdditionalFormData } from '../../../../types/customerAdditional.types';
 
+type FormErrors = Partial<Record<keyof CustomerAdditionalFormData, string>>;
+
 export const useCustomerAdditionalForm = () => {
   const [form, setForm] = useState<CustomerAdditionalFormData>({
     occupation: '',
@@ -28,33 +30,47 @@ export const useCustomerAdditionalForm = () => {
     homeLoanCompany: '',
   });
 
+  const [errors, setErrors] = useState<FormErrors>({});
+
   const handleChange = (
     key: keyof CustomerAdditionalFormData,
     value: string
   ) => {
-    setForm({ ...form, [key]: value });
+    setErrors(prev => ({ ...prev, [key]: undefined }));
+    setForm(prev => ({ ...prev, [key]: value }));
   };
 
   const validate = (): boolean => {
+    const newErrors: FormErrors = {};
+
+    if (!form.occupation) newErrors.occupation = 'Fill up this field';
+    if (!form.sourceOfIncome) newErrors.sourceOfIncome = 'Fill up this field';
+    if (!form.annualIncome) newErrors.annualIncome = 'Fill up this field';
+    if (!form.riskCategory) newErrors.riskCategory = 'Fill up this field';
+    if (!form.nationality) newErrors.nationality = 'Fill up this field';
+    if (!form.ownAsset) newErrors.ownAsset = 'Fill up this field';
+    if (!form.hasHomeLoan) newErrors.hasHomeLoan = 'Fill up this field';
+
     if (form.occupation === 'Salaried' && !form.employerDetails) {
-      alert('Employer Details required for salaried occupation');
-      return false;
+      newErrors.employerDetails = 'Fill up this field';
     }
 
     if (form.ownAsset === 'Yes' && !form.assetDetails) {
-      alert('Asset details required');
-      return false;
+      newErrors.assetDetails = 'Fill up this field';
     }
 
     if (form.hasHomeLoan === 'Yes') {
-      if (!form.homeLoanAmount || !form.homeLoanCompany) {
-        alert('Home loan amount and company required');
-        return false;
+      if (!form.homeLoanAmount) {
+        newErrors.homeLoanAmount = 'Fill up this field';
+      }
+      if (!form.homeLoanCompany) {
+        newErrors.homeLoanCompany = 'Fill up this field';
       }
     }
 
-    return true;
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
-  return { form, handleChange, validate };
+  return { form, errors, handleChange, validate };
 };

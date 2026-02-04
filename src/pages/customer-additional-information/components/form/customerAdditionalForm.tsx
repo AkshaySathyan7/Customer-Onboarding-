@@ -1,6 +1,10 @@
 import { TextInput } from '../../../../ui/components/input/input';
 import { SelectInput } from '../../../../ui/components/select/select';
 import { Button } from '../../../../ui/components/button/button';
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { showSuccessToast } from '../../../../ui/components/toast/toast';
+import { ArrowPathIcon, ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 
 import {
   OCCUPATIONS,
@@ -21,260 +25,268 @@ import {
 import { useCustomerAdditionalForm } from '../hooks/useCustomerAdditionalForm';
 
 export const CustomerAdditionalForm = () => {
-  const { form, handleChange } = useCustomerAdditionalForm();
+  const { form, errors, handleChange, validate } =
+    useCustomerAdditionalForm();
 
-  const isFormValid = () => {
-    if (!form.occupation) return false;
+  const location = useLocation();
+  const navigate = useNavigate();
+  const hasShownToast = useRef(false);
 
-    if (form.occupation === 'Salaried' && !form.employerDetails) {
-      return false;
+  useEffect(() => {
+    if (location.state?.savedFromBasic && !hasShownToast.current) {
+      hasShownToast.current = true;
+      showSuccessToast('Saved successfully');
+      navigate(location.pathname, { replace: true });
     }
-
-    if (!form.sourceOfIncome) return false;
-    if (!form.annualIncome) return false;
-    if (!form.riskCategory) return false;
-    if (!form.nationality) return false;
-    if (!form.ownAsset) return false;
-
-    if (form.ownAsset === 'Yes' && !form.assetDetails) return false;
-
-    if (!form.hasHomeLoan) return false;
-    if (form.hasHomeLoan === 'Yes') {
-      if (!form.homeLoanAmount) return false;
-      if (!form.homeLoanCompany) return false;
-    }
-
-    return true;
-  };
+  }, [location, navigate]);
 
   return (
-    <>
-      <div className="form-box">
-        {/* ROW 1 */}
-        <div className="row">
-          <SelectInput
-            label="Occupation"
-            value={form.occupation}
-            options={OCCUPATIONS.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('occupation', v)}
-            required
-            size="md"
-          />
+    <div className="px-8 py-9">
+      <div className="bg-white rounded-xl shadow p-7 space-y-7">
 
-          <SelectInput
-            label="Designation"
-            value={form.designation}
-            options={DESIGNATIONS.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('designation', v)}
-            size="md"
-          />
+        <h2 className="text-lg font-semibold text-gray-800 mb-5 py-2">
+          Customer Additional Information
+        </h2>
 
-          <SelectInput
-            label="Source of Income"
-            value={form.sourceOfIncome}
-            options={INCOME_SOURCES.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('sourceOfIncome', v)}
-            required
-            size="lg"
-          />
-
-          <TextInput
-            label="Annual Income"
-            value={form.annualIncome}
-            placeholder="Annual income"
-            onChange={v => handleChange('annualIncome', v.replace(/\D/g, ''))}
-            required
-            size="md"
-          />
-
-          <TextInput
-            label="Monthly Salary"
-            value={form.monthlySalary}
-            placeholder="Monthly salary"
-            onChange={v => handleChange('monthlySalary', v.replace(/\D/g, ''))}
-            size="md"
-          />
-        </div>
-
-        {/* ROW 2 */}
-        <div className="row">
-          <SelectInput
-            label="Referral Source"
-            value={form.referralSource}
-            options={REFERRAL_SOURCES.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('referralSource', v)}
-            size="md"
-          />
-
-          <TextInput
-            label="Employer Details"
-            value={form.employerDetails}
-            placeholder="Employer / Company name"
-            onChange={v => handleChange('employerDetails', v)}
-            required={form.occupation === 'Salaried'}
-            size="lg"
-          />
-
-          <SelectInput
-            label="Customer Group"
-            value={form.customerGroup}
-            options={CUSTOMER_GROUP.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('customerGroup', v)}
-            size="md"
-          />
-
-          <SelectInput
-            label="Risk Category"
-            value={form.riskCategory}
-            options={RISK_CATEGORY.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('riskCategory', v)}
-            required
-            size="md"
-          />
-
-          <SelectInput
-            label="Customer Category"
-            value={form.customerCategory}
-            options={CUSTOMER_CATEGORY.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('customerCategory', v)}
-            size="md"
-          />
-
-          <SelectInput
-            label="Nationality"
-            value={form.nationality}
-            options={NATIONALITIES.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('nationality', v)}
-            required
-            size="sm"
-          />
-        </div>
-
-        {/* ROW 3 */}
-        <div className="row">
-          <SelectInput
-            label="Residential Status"
-            value={form.residentialStatus}
-            options={RESIDENTIAL_STATUS.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('residentialStatus', v)}
-            size="md"
-          />
-
-          <SelectInput
-            label="Purpose"
-            value={form.purpose}
-            options={PURPOSES.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('purpose', v)}
-            size="lg"
-          />
-
-          <SelectInput
-            label="Preferred Language"
-            value={form.preferredLanguage}
-            options={LANGUAGES.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('preferredLanguage', v)}
-            size="md"
-          />
-
-          <SelectInput
-            label="Educational Level"
-            value={form.educationalLevel}
-            options={EDUCATION.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('educationalLevel', v)}
-            size="md"
-          />
-
-          <SelectInput
-            label="Own Any Asset"
-            value={form.ownAsset}
-            options={YES_NO.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('ownAsset', v)}
-            required
-            size="sm"
-          />
-
-          {form.ownAsset === 'Yes' ? (
-            <TextInput
-              label="Asset Details"
-              value={form.assetDetails}
-              placeholder="Describe assets"
-              onChange={v => handleChange('assetDetails', v)}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Occupation"
+              value={form.occupation}
+              options={OCCUPATIONS}
+              onChange={(v) => handleChange('occupation', v)}
               required
-              size="lg"
+              error={errors.occupation}
             />
-          ) : (
-            <div className="field lg spacer" />
-          )}
-        </div>
+          </div>
 
-        {/* ROW 4 */}
-        <div className="row">
-          <SelectInput
-            label="Has Home Loan"
-            value={form.hasHomeLoan}
-            options={YES_NO.map(v => ({ label: v, value: v }))}
-            onChange={v => handleChange('hasHomeLoan', v)}
-            required
-            size="sm"
-          />
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Designation"
+              value={form.designation}
+              options={DESIGNATIONS}
+              onChange={(v) => handleChange('designation', v)}
+            />
+          </div>
 
-          {form.hasHomeLoan === 'Yes' ? (
-            <>
-              <TextInput
-                label="Home Loan Amount"
-                value={form.homeLoanAmount}
-                placeholder="Loan amount"
-                onChange={v =>
-                  handleChange('homeLoanAmount', v.replace(/\D/g, ''))
-                }
-                required
-                size="md"
-              />
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Source of Income"
+              value={form.sourceOfIncome}
+              options={INCOME_SOURCES}
+              onChange={(v) => handleChange('sourceOfIncome', v)}
+              required
+              error={errors.sourceOfIncome}
+            />
+          </div>
 
-              <TextInput
-                label="Home Loan Company"
-                value={form.homeLoanCompany}
-                placeholder="Bank / Company name"
-                onChange={v => handleChange('homeLoanCompany', v)}
-                required
-                size="lg"
-              />
-            </>
-          ) : (
-            <>
-              <div className="field md spacer" />
-              <div className="field lg spacer" />
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* ACTIONS */}
-      <div className="actions">
-        <div className="action-buttons">
-          <Button
-            text="Reset"
-            variant="secondary"
-            icon="bi bi-arrow-counterclockwise"
-            onClick={() => window.location.reload()}
-          />
-
-          <Button
-            text="Save Information"
-            variant="primary"
-            icon="bi bi-save"
-            onClick={() => {
-              if (!isFormValid()) {
-                alert('Please fill all mandatory fields');
-                return;
+          <div className="md:col-span-3">
+            <TextInput
+              label="Annual Income"
+              value={form.annualIncome}
+              onChange={(v) =>
+                handleChange('annualIncome', v.replace(/\D/g, ''))
               }
+              required
+              error={errors.annualIncome}
+            />
+          </div>
 
+          <div className="md:col-span-3">
+            <TextInput
+              label="Monthly Salary"
+              value={form.monthlySalary}
+              onChange={(v) =>
+                handleChange('monthlySalary', v.replace(/\D/g, ''))
+              }
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 py-3">
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Referral Source"
+              value={form.referralSource}
+              options={REFERRAL_SOURCES}
+              onChange={(v) => handleChange('referralSource', v)}
+            />
+          </div>
+
+          <div className="md:col-span-3">
+            <TextInput
+              label="Employer Details"
+              value={form.employerDetails}
+              onChange={(v) => handleChange('employerDetails', v)}
+              required={form.occupation === 'Salaried'}
+              error={errors.employerDetails}
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Customer Group"
+              value={form.customerGroup}
+              options={CUSTOMER_GROUP}
+              onChange={(v) => handleChange('customerGroup', v)}
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Risk Category"
+              value={form.riskCategory}
+              options={RISK_CATEGORY}
+              onChange={(v) => handleChange('riskCategory', v)}
+              required
+              error={errors.riskCategory}
+            />
+          </div>
+
+          <div className="md:col-span-1">
+            <SelectInput
+              label="Customer Category"
+              value={form.customerCategory}
+              options={CUSTOMER_CATEGORY}
+              onChange={(v) => handleChange('customerCategory', v)}
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Nationality"
+              value={form.nationality}
+              options={NATIONALITIES}
+              onChange={(v) => handleChange('nationality', v)}
+              required
+              error={errors.nationality}
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Residential Status"
+              value={form.residentialStatus}
+              options={RESIDENTIAL_STATUS}
+              onChange={(v) => handleChange('residentialStatus', v)}
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Purpose"
+              value={form.purpose}
+              options={PURPOSES}
+              onChange={(v) => handleChange('purpose', v)}
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Preferred Language"
+              value={form.preferredLanguage}
+              options={LANGUAGES}
+              onChange={(v) => handleChange('preferredLanguage', v)}
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Educational Level"
+              value={form.educationalLevel}
+              options={EDUCATION}
+              onChange={(v) => handleChange('educationalLevel', v)}
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Own Any Asset"
+              value={form.ownAsset}
+              options={YES_NO}
+              onChange={(v) => handleChange('ownAsset', v)}
+              required
+              error={errors.ownAsset}
+            />
+          </div>
+
+          {form.ownAsset === 'Yes' && (
+            <div className="md:col-span-2">
+              <TextInput
+                label="Asset Details"
+                value={form.assetDetails}
+                onChange={(v) => handleChange('assetDetails', v)}
+                required
+                error={errors.assetDetails}
+              />
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 py-3">
+          <div className="md:col-span-2">
+            <SelectInput
+              label="Has Home Loan"
+              value={form.hasHomeLoan}
+              options={YES_NO}
+              onChange={(v) => handleChange('hasHomeLoan', v)}
+              required
+              error={errors.hasHomeLoan}
+            />
+          </div>
+
+          {form.hasHomeLoan === 'Yes' && (
+            <>
+              <div className="md:col-span-2">
+                <TextInput
+                  label="Home Loan Amount"
+                  value={form.homeLoanAmount}
+                  onChange={(v) =>
+                    handleChange('homeLoanAmount', v.replace(/\D/g, ''))
+                  }
+                  required
+                  error={errors.homeLoanAmount}
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <TextInput
+                  label="Home Loan Company"
+                  value={form.homeLoanCompany}
+                  onChange={(v) => handleChange('homeLoanCompany', v)}
+                  required
+                  error={errors.homeLoanCompany}
+                />
+              </div>
+            </>
+          )}
+        </div>
+
+        <div className="flex justify-end gap-3 mt-6 py-2">
+          <Button
+            variant="secondary"
+            onClick={() => window.location.reload()}
+            icon={<ArrowPathIcon className="w-4 h-4" />}
+          >
+            Reset
+          </Button>
+
+          <Button
+            variant="primary"
+            onClick={() => {
+              if (!validate()) return;
               alert('Customer information saved successfully');
               window.location.href = '/customer-basic-information';
             }}
-          />
+            icon={<ArrowDownTrayIcon className="w-4 h-4" />}
+          >
+            Save Information
+          </Button>
         </div>
+
       </div>
-    </>
+    </div>
   );
 };

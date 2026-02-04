@@ -1,23 +1,27 @@
 type Props = {
-  text: string;
+  children: React.ReactNode;
   variant: 'primary' | 'secondary';
-  icon?: string; // bootstrap icon class name
   onClick: () => void;
+  icon?: React.ReactNode;
 };
 
-export const Button = ({ text, variant, icon, onClick }: Props) => {
+export const Button = ({ children, variant, onClick, icon }: Props) => {
+  const base =
+    'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition';
+
+  const styles = {
+    primary: 'bg-blue-600 text-white hover:bg-blue-700',
+    secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300',
+  };
+
   return (
     <button
       type="button"
-      className={`btn btn-${variant}`}
+      className={`${base} ${styles[variant]}`}
       onClick={onClick}
     >
-      {icon && (
-        <span className="btn-icon">
-          <i className={icon}></i>
-        </span>
-      )}
-      <span>{text}</span>
+      {icon && <span className="w-4 h-4">{icon}</span>}
+      {children}
     </button>
   );
 };
